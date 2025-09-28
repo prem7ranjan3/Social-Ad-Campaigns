@@ -1,0 +1,68 @@
+{
+  "campaign_id": "holiday_2024_campaign",
+  "products": [
+    {
+      "name": "Wireless Headphones Pro",
+      "category": "electronics",
+      "key_features": [
+        "active noise cancellation",
+        "30-hour battery life",
+        "premium sound quality",
+        "comfortable fit"
+      ],
+      "existing_assets": [
+        "headphones_hero.jpg",
+        "headphones_lifestyle.jpg"
+      ]
+    },
+    {
+      "name": "Smart Fitness Watch",
+      "category": "wearables", 
+      "key_features": [
+        "heart rate monitoring",
+        "GPS tracking",
+        "7-day battery",
+        "water resistant"
+      ],
+      "existing_assets": []
+    }
+  ],
+  "target_region": "North America",
+  "target_audience": "tech-savvy millennials aged 25-40",
+  "campaign_message": "Upgrade Your Tech Game This Holiday Season - Premium Tech That Fits Your Lifestyle",
+  "brand_guidelines": {
+    "primary_colors": ["#1E3A8A", "#F59E0B", "#FFFFFF"],
+    "secondary_colors": ["#64748B", "#F1F5F9"],
+    "fonts": ["Roboto", "Open Sans"],
+    "logo_required": true,
+    "tone": "modern, energetic, and premium",
+    "style_keywords": ["clean", "minimal", "high-tech", "lifestyle"]
+  },
+  "localization": {
+    "languages": ["en", "es", "fr"],
+    "cultural_adaptations": true,
+    "regional_preferences": {
+      "en": "emphasize innovation and performance",
+      "es": "focus on family and lifestyle benefits", 
+      "fr": "highlight design and sophistication"
+    }
+  },
+  "compliance": {
+    "legal_review": true,
+    "age_appropriate": true,
+    "region_specific": ["FTC", "COPPA"],
+    "prohibited_claims": ["medical benefits", "guaranteed results"],
+    "required_disclaimers": ["battery life may vary", "water resistance rating"]
+  },
+  "delivery_requirements": {
+    "aspect_ratios": ["1:1", "9:16", "16:9"],
+    "minimum_variants": 3,
+    "quality_threshold": 0.8,
+    "deadline": "2024-12-01T00:00:00Z"
+  },
+  "budget": {
+    "max_generation_cost": 50.00,
+    "cost_per_variant": 2.50,
+    "currency": "USD"
+  }
+}

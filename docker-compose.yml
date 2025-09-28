@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - LOCAL_STORAGE_PATH=/app/storage
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - ADOBE_CLIENT_ID=${ADOBE_CLIENT_ID:-}
+      - ADOBE_CLIENT_SECRET=${ADOBE_CLIENT_SECRET:-}
+      - BRAND_DETECTION_API_KEY=${BRAND_DETECTION_API_KEY:-}
+    volumes:
+      - ./storage:/app/storage
+      - .:/app
+    depends_on:
+      - redis
+    networks:
+      - pipeline-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - pipeline-network
+
+  # Optional: PostgreSQL for production
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=creative_pipeline
+      - POSTGRES_USER=pipeline_user
+      - POSTGRES_PASSWORD=pipeline_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pipeline-network
+    profiles:
+      - production
+
+  # Background worker for async processing
+  worker:
+    build: .
+    command: python -c "import time; print('Worker would run here'); time.sleep(3600)"
+    environment:
+      - FLASK_ENV=development
+      - LOCAL_STORAGE_PATH=/app/storage
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - ADOBE_CLIENT_ID=${ADOBE_CLIENT_ID:-}
+      - ADOBE_CLIENT_SECRET=${ADOBE_CLIENT_SECRET:-}
+    volumes:
+      - ./storage:/app/storage
+      - .:/app
+    depends_on:
+      - redis
+    networks:
+      - pipeline-network
+    profiles:
+      - production
+
+  # Monitoring dashboard (optional)
+  monitoring:
+    build: .
+    command: python -m app.monitoring.dashboard
+    ports:
+      - "8080:8080"
+    environment:
+      - FLASK_ENV=development
+      - MONITORING_MODE=1
+    volumes:
+      - ./storage:/app/storage
+      - .:/app
+    depends_on:
+      - web
+      - redis
+    networks:
+      - pipeline-network
+    profiles:
+      - monitoring
+
+volumes:
+  postgres_data:
+
+networks:
+  pipeline-network:
+    driver: bridge
