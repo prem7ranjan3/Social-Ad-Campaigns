@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Creative Automation Pipeline Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Open Sans', Arial, sans-serif; background: #F8FAFC; margin: 0; }
+    .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 32px 48px; border-radius: 12px; box-shadow: 0 8px 32px rgba(30,58,138,0.1); }
+    h1 { color: #1E3A8A; }
+    h2, h3 { color: #64748B; margin-top: 2.4em; }
+    .cta { background: #F59E0B; color: #fff; padding: 12px 30px; border: none; border-radius: 8px; font-size: 17px; font-weight: 600; margin: 24px 0; cursor: pointer; }
+    .link { color: #1E3A8A; text-decoration: underline; }
+    ul { padding: 8px 24px; }
+    .status-box { background: #EDF2F7; border-left: 5px solid #F59E0B; padding: 12px 18px; margin: 24px 0; border-radius: 6px; color: #374151; }
+    code { background: #f2f2f8; padding: 2px 8px; border-radius: 4px; font-size: 15px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Creative Automation Pipeline</h1>
+  <p>Welcome to the dashboard! This project automatically generates and manages branded campaign assets for scalable social media marketing using GenAI and advanced automation.</p>
+  <div class="status-box">
+    <strong>Status:</strong> <span id="pipeline-status">Checking...</span>
+  </div>
+  <h2>Demo Actions</h2>
+  <ul>
+    <li><strong>View Health Check:</strong> <a class="link" href="/health" target="_blank">/health</a></li>
+    <li><strong>API Docs:</strong> <a class="link" href="/api/docs" target="_blank">/api/docs</a></li>
+    <li><strong>Submit Campaign Brief:</strong> <a class="link" href="/api/campaigns" target="_blank">/api/campaigns</a> (POST endpoint)</li>
+    <li><strong>Monitor Progress:</strong> Real-time updates appear here!</li>
+  </ul>
+  <button class="cta" onclick="window.location.href='/api/campaigns'">Launch Campaign</button>
+
+  <h2>Quick Start Guide</h2>
+  <ol>
+    <li>Clone the repo and run <code>make dev</code></li>
+    <li>Open this dashboard or <code>localhost:5000</code> in your browser</li>
+    <li>Use API endpoints or CLI to submit campaign briefs, assets, and monitor results</li>
+  </ol>
+
+  <h3>Project Links</h3>
+  <ul>
+    <li><a class="link" href="https://github.com/your-username/creative-automation-pipeline" target="_blank">View Repository</a></li>
+    <li><a class="link" href="https://your-demo-video-link.com" target="_blank">Watch Demo Video</a></li>
+  </ul>
+</div>
+<script>
+  fetch('/health')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('pipeline-status').innerText =
+        data.status ? data.status.toUpperCase() : 'Unavailable';
+    })
+    .catch(() => {
+      document.getElementById('pipeline-status').innerText = 'Unavailable';
+    });
+</script>
+</body>
+</html>

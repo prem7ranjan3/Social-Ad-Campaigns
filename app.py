@@ -22,10 +22,14 @@ def create_app(config=None):
     """Application factory pattern"""
     app = Flask(__name__)
     
+     # Development configuration
+    app.config['TESTING'] = True
+    app.config['SECRET_KEY'] = 'dev-secret-key'
+    app.config['BYPASS_AUTH'] = True
     # Configuration
-    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key')
+    #app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key')
     app.config['STORAGE_PATH'] = os.environ.get('LOCAL_STORAGE_PATH', './storage')
-    app.config['DEBUG'] = os.environ.get('FLASK_DEBUG', '0') == '1'
+    #app.config['DEBUG'] = os.environ.get('FLASK_DEBUG', '0') == '1'
     
     # Initialize extensions
     socketio = SocketIO(app, cors_allowed_origins="*")
