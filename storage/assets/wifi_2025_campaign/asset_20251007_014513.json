@@ -1,0 +1,33 @@
+{
+  "original_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-jWrsNisy08AJViwQfFC4URMJ/user-e5iFWbkdUEvMvzls8mp5gMuZ/img-4aD8ZDqK0o4jU2thyDjQflFv.png?st=2025-10-07T07%3A45%3A13Z&se=2025-10-07T09%3A45%3A13Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=38e27a3b-6174-4d3e-90ac-d7d9ad49543f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-10-07T04%3A56%3A34Z&ske=2025-10-08T04%3A56%3A34Z&sks=b&skv=2024-08-04&sig=jICJprRcNGQP0rVrseLWT06lkN3nLDrJk5HdwfBcF%2BM%3D",
+  "timestamp": "20251007_014513",
+  "prompt": "Upgrade Your Tech Game This Holiday Season - Premium Tech That Fits Your Lifestyle",
+  "size": null,
+  "products": [
+    {
+      "name": "wifi router",
+      "category": "electronics",
+      "key_features": [
+        "active noise cancellation",
+        "30-hour battery life",
+        "premium sound quality",
+        "comfortable fit"
+      ],
+      "existing_assets": [
+        "headphones_hero.jpg",
+        "headphones_lifestyle.jpg"
+      ]
+    },
+    {
+      "name": "Smart Fitness Watch",
+      "category": "wearables",
+      "key_features": [
+        "heart rate monitoring",
+        "GPS tracking",
+        "7-day battery",
+        "water resistant"
+      ],
+      "existing_assets": []
+    }
+  ]
+}

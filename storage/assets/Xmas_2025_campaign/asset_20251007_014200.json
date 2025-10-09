@@ -1,0 +1,33 @@
+{
+  "original_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-jWrsNisy08AJViwQfFC4URMJ/user-e5iFWbkdUEvMvzls8mp5gMuZ/img-lF3558LfcP8rF2e568tsFnEV.png?st=2025-10-07T07%3A42%3A00Z&se=2025-10-07T09%3A42%3A00Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=32836cae-d25f-4fe9-827b-1c8c59c442cc&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-10-07T06%3A57%3A24Z&ske=2025-10-08T06%3A57%3A24Z&sks=b&skv=2024-08-04&sig=bYK2UlLsPFme2ZbIBZV7zooSsuE7mBBeWUIOn4JT2dg%3D",
+  "timestamp": "20251007_014200",
+  "prompt": "Upgrade Your Tech Game This Holiday Season - Premium Tech That Fits Your Lifestyle",
+  "size": null,
+  "products": [
+    {
+      "name": "Wireless Headphones Pro",
+      "category": "electronics",
+      "key_features": [
+        "active noise cancellation",
+        "30-hour battery life",
+        "premium sound quality",
+        "comfortable fit"
+      ],
+      "existing_assets": [
+        "headphones_hero.jpg",
+        "headphones_lifestyle.jpg"
+      ]
+    },
+    {
+      "name": "Smart Fitness Watch",
+      "category": "wearables",
+      "key_features": [
+        "heart rate monitoring",
+        "GPS tracking",
+        "7-day battery",
+        "water resistant"
+      ],
+      "existing_assets": []
+    }
+  ]
+}

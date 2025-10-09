@@ -74,49 +74,43 @@ class CreativePipeline:
         
         logger.info("Creative Pipeline initialized")
 
-    def process_campaign_brief(self, brief_data: Dict[str, Any]) -> str:
-        """
-        Process a new campaign brief
-        Args:
-            brief_data (dict): Campaign brief data including campaign_id
-        Returns:
-            str: campaign_id if successful, None if failed
-        """
+    def process_campaign_brief(self, brief_data):
         try:
-            campaign_id = brief_data.get('campaign_id', str(uuid.uuid4()))
-            
-            # Validate brief data
-            self._validate_brief(brief_data)
-            
-            # Create campaign object
-            campaign = Campaign(
-                campaign_id=campaign_id,
-                brief=brief_data,
-                status=CampaignStatus.PENDING,
-                created_at=datetime.utcnow(),
-                updated_at=datetime.utcnow(),
-                tasks=[]
+            campaign_id = brief_data.get('campaign_id')
+            if not campaign_id:
+                raise ValueError("Campaign ID is required")
+
+            prompt = brief_data.get('campaign_message', '').strip()
+            if not prompt:
+                raise ValueError("campaign_message / prompt is required")
+
+            # Generate image (make sure generate_image returns a URL string)
+            image_url = self.genai_manager.generate_image(prompt=prompt,
+                                                         size=brief_data.get('image_size', '1024x1024'))
+            # Validate image URL returned by provider
+            if not image_url or not isinstance(image_url, str) or not image_url.startswith(('http://', 'https://')):
+                raise ValueError(f"Invalid image URL returned by provider: {image_url!r}")
+
+            # Save generated asset (download & store) and metadata
+            local_path = self.storage_manager.save_generated_asset(
+                campaign_id,
+                image_url,
+                prompt=prompt,
+                size=brief_data.get('image_size'),
+                products=brief_data.get('products')
             )
-            
-            # Generate tasks for each product/aspect ratio combination
-            campaign.tasks = self._generate_tasks(brief_data)
-            
-            # Store campaign
-            self.campaigns[campaign_id] = campaign
-            print("Campaign created with ID:", campaign_id);
-            # Save brief to storage
+
+            # Update and persist brief
+            brief_data['generated_image_url'] = image_url
+            brief_data['generated_image_path'] = local_path
             self.storage_manager.save_campaign_brief(campaign_id, brief_data)
-            
-            # Add to processing queue
-            self.processing_queue.append(campaign_id)
-            
-            logger.info(f"Campaign {campaign_id} queued for processing with {len(campaign.tasks)} tasks")
-            
+
+            logger.info(f"Campaign {campaign_id} processed, image saved to {local_path}")
             return campaign_id
-            
+
         except Exception as e:
             logger.error(f"Failed to process campaign brief: {e}")
-            return None
+            raise
 
     def _validate_brief(self, brief_data: Dict[str, Any]) -> None:
         """Validate campaign brief structure and required fields"""

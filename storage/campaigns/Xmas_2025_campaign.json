@@ -1,0 +1,103 @@
+{
+  "campaign_id": "Xmas_2025_campaign",
+  "products": [
+    {
+      "name": "Wireless Headphones Pro",
+      "category": "electronics",
+      "key_features": [
+        "active noise cancellation",
+        "30-hour battery life",
+        "premium sound quality",
+        "comfortable fit"
+      ],
+      "existing_assets": [
+        "headphones_hero.jpg",
+        "headphones_lifestyle.jpg"
+      ]
+    },
+    {
+      "name": "Smart Fitness Watch",
+      "category": "wearables",
+      "key_features": [
+        "heart rate monitoring",
+        "GPS tracking",
+        "7-day battery",
+        "water resistant"
+      ],
+      "existing_assets": []
+    }
+  ],
+  "target_region": "North America",
+  "target_audience": "tech-savvy millennials aged 25-40",
+  "campaign_message": "Upgrade Your Tech Game This Holiday Season - Premium Tech That Fits Your Lifestyle",
+  "brand_guidelines": {
+    "primary_colors": [
+      "#1E3A8A",
+      "#F59E0B",
+      "#FFFFFF"
+    ],
+    "secondary_colors": [
+      "#64748B",
+      "#F1F5F9"
+    ],
+    "fonts": [
+      "Roboto",
+      "Open Sans"
+    ],
+    "logo_required": true,
+    "tone": "modern, energetic, and premium",
+    "style_keywords": [
+      "clean",
+      "minimal",
+      "high-tech",
+      "lifestyle"
+    ]
+  },
+  "localization": {
+    "languages": [
+      "en",
+      "es",
+      "fr"
+    ],
+    "cultural_adaptations": true,
+    "regional_preferences": {
+      "en": "emphasize innovation and performance",
+      "es": "focus on family and lifestyle benefits",
+      "fr": "highlight design and sophistication"
+    }
+  },
+  "compliance": {
+    "legal_review": true,
+    "age_appropriate": true,
+    "region_specific": [
+      "FTC",
+      "COPPA"
+    ],
+    "prohibited_claims": [
+      "medical benefits",
+      "guaranteed results"
+    ],
+    "required_disclaimers": [
+      "battery life may vary",
+      "water resistance rating"
+    ]
+  },
+  "delivery_requirements": {
+    "aspect_ratios": [
+      "1:1",
+      "9:16",
+      "16:9"
+    ],
+    "minimum_variants": 3,
+    "quality_threshold": 0.8,
+    "deadline": "2024-12-01T00:00:00Z"
+  },
+  "budget": {
+    "max_generation_cost": 50.0,
+    "cost_per_variant": 2.5,
+    "currency": "USD"
+  },
+  "generated_image_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-jWrsNisy08AJViwQfFC4URMJ/user-e5iFWbkdUEvMvzls8mp5gMuZ/img-lF3558LfcP8rF2e568tsFnEV.png?st=2025-10-07T07%3A42%3A00Z&se=2025-10-07T09%3A42%3A00Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=32836cae-d25f-4fe9-827b-1c8c59c442cc&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-10-07T06%3A57%3A24Z&ske=2025-10-08T06%3A57%3A24Z&sks=b&skv=2024-08-04&sig=bYK2UlLsPFme2ZbIBZV7zooSsuE7mBBeWUIOn4JT2dg%3D",
+  "generated_image_path": "storage/assets/Xmas_2025_campaign/asset_20251007_014200.png",
+  "created_at": "2025-10-07T01:42:01.654188"
+}

@@ -1,0 +1,28 @@
+{
+  "campaign_id": "bottle-test",
+  "campaign_name": "Summer Refresh 2024",
+  "brand_name": "Unnanu",
+  "brand_palette": [
+    "#e60023",
+    "#6e56cf"
+  ],
+  "target_market": "US West Coast",
+  "target_audience": "Young adults, 18-30, interested in outdoor activities and sustainable products.",
+  "campaign_message": "Stay cool, stay hydrated.",
+  "products": [
+    {
+      "name": "Eco-Friendly Water Bottle",
+      "image": null
+    },
+    {
+      "name": "Lightweight Running Cap",
+      "image": "dropbox:/assets/Summer Refresh 2024/cap_asset.jpg"
+    }
+  ],
+  "logo_path": "dropbox:/assets/Summer Refresh 2024/logo.png",
+  "inbox_folder": "dropbox:/assets/Summer Refresh 2024",
+  "target_region": "US",
+  "generated_image_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-jWrsNisy08AJViwQfFC4URMJ/user-e5iFWbkdUEvMvzls8mp5gMuZ/img-JINBrmVKvYuVZkfeTmwtVMDF.png?st=2025-10-07T07%3A50%3A59Z&se=2025-10-07T09%3A50%3A59Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=32836cae-d25f-4fe9-827b-1c8c59c442cc&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-10-07T08%3A19%3A47Z&ske=2025-10-08T08%3A19%3A47Z&sks=b&skv=2024-08-04&sig=YqKuUKmGZboUBoSL9Izzwudb4sv%2BxKyTNdP1KuO3YI0%3D",
+  "generated_image_path": "storage/assets/bottle-test/asset_20251007_015059.png",
+  "created_at": "2025-10-07T01:51:00.603395"
+}
