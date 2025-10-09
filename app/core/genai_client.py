@@ -54,3 +54,25 @@ class GenAIClientManager:
         except Exception as e:
             logger.error(f"Image generation failed: {str(e)}")
             raise
+
+    def health_check(self) -> dict:
+        """
+        Check connectivity to OpenAI and return a simple status dict.
+        Does a lightweight call to list models (no billing impact).
+        Returns:
+            dict: {'openai': bool, 'details': ...}
+        """
+        try:
+            if not hasattr(self, "client") or self.client is None:
+                return {"openai": False, "error": "client_not_initialized"}
+
+            # lightweight probe
+            resp = self.client.models.list(limit=1)
+            models_count = None
+            if hasattr(resp, "data") and isinstance(resp.data, (list, tuple)):
+                models_count = len(resp.data)
+
+            return {"openai": True, "models_count": models_count}
+        except Exception as e:
+            logger.exception("OpenAI health check failed")
+            return {"openai": False, "error": str(e)}

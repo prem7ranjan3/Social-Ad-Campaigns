@@ -150,3 +150,102 @@ class StorageManager:
         except Exception as e:
             logger.error(f"Failed to save generated asset: {e}")
             raise
+
+    def health_check(self) -> dict:
+        """
+        Check storage availability and return basic metrics.
+        Returns:
+            dict: {
+                "ok": bool,
+                "path": str,
+                "campaigns_path": str,
+                "assets_path": str,
+                "total_bytes": int,
+                "used_bytes": int,
+                "free_bytes": int,
+                "error": str (optional)
+            }
+        """
+        try:
+            # Ensure directories exist
+            self.storage_path.mkdir(parents=True, exist_ok=True)
+            self.campaigns_path.mkdir(parents=True, exist_ok=True)
+            self.assets_path.mkdir(parents=True, exist_ok=True)
+
+            import shutil
+            total, used, free = shutil.disk_usage(str(self.storage_path))
+
+            return {
+                "ok": True,
+                "path": str(self.storage_path),
+                "campaigns_path": str(self.campaigns_path),
+                "assets_path": str(self.assets_path),
+                "total_bytes": total,
+                "used_bytes": used,
+                "free_bytes": free,
+            }
+        except Exception as e:
+            logger.exception("Storage health check failed")
+            return {"ok": False, "error": str(e)}
+
+    def get_campaign_brief(self, campaign_id: str) -> dict:
+        """
+        Retrieve campaign brief data from storage
+        
+        Args:
+            campaign_id: Unique identifier for the campaign
+            
+        Returns:
+            dict: Campaign brief data or None if not found
+        """
+        try:
+            brief_path = self.campaigns_path / f"{campaign_id}.json"
+            
+            if not brief_path.exists():
+                logger.info(f"Campaign brief not found: {campaign_id}")
+                return None
+                
+            with open(brief_path, 'r') as f:
+                brief_data = json.load(f)
+                
+            logger.info(f"Retrieved campaign brief: {campaign_id}")
+            return brief_data
+            
+        except Exception as e:
+            logger.error(f"Failed to retrieve campaign brief: {e}")
+            return None
+
+    def list_campaign_assets(self, campaign_id: str) -> list:
+        """List all assets for a specific campaign"""
+        try:
+            campaign_dir = self.assets_path / campaign_id
+            logger.debug(f"Checking assets in: {campaign_dir}")
+            
+            if not campaign_dir.exists():
+                logger.info(f"No assets directory found for campaign: {campaign_id}")
+                return []
+            
+            assets = []
+            for asset_path in campaign_dir.glob("*.png"):
+                logger.debug(f"Found asset: {asset_path}")
+                asset_info = {
+                    "path": str(asset_path),
+                    "url": f"/static/assets/{campaign_id}/{asset_path.name}",
+                    "type": "image",
+                    "created": asset_path.stat().st_mtime
+                }
+                
+                # Add metadata if exists
+                metadata_path = asset_path.with_suffix('.json')
+                if metadata_path.exists():
+                    with open(metadata_path, 'r') as f:
+                        asset_info["metadata"] = json.load(f)
+                
+                assets.append(asset_info)
+            
+            logger.info(f"Found {len(assets)} assets for campaign {campaign_id}")
+            return assets
+            
+        except Exception as e:
+            logger.error(f"Failed to list campaign assets: {e}", exc_info=True)
+            return []

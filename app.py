@@ -108,19 +108,38 @@ def create_app(config=None):
             logger.error(f"Campaign creation failed: {e}")
             return jsonify({'error': str(e)}), 500
 
-    @app.route('/api/campaigns/<campaign_id>')
-    def get_campaign(campaign_id):
-        """Get campaign status and details"""
+    @app.route('/api/campaigns/<campaign_id>', methods=['GET'])
+    def get_campaign_status(campaign_id):
+        """Get status of a specific campaign"""
         try:
-            campaign_status = pipeline.get_campaign_status(campaign_id)
-            if not campaign_status:
-                return jsonify({'error': 'Campaign not found'}), 404
+            # Check if campaign exists in storage
+            campaign_data = storage_manager.get_campaign_brief(campaign_id)
+            if not campaign_data:
+                return jsonify({
+                    "error": "Campaign not found",
+                    "campaign_id": campaign_id
+                }), 404
+
+            # Get campaign assets
+            asset_paths = storage_manager.list_campaign_assets(campaign_id)
             
-            return jsonify(campaign_status)
-            
+            # Prepare response
+            response = {
+                "campaign_id": campaign_id,
+                "status": "completed" if asset_paths else "processing",
+                "brief": campaign_data,
+                "assets": [str(path) for path in asset_paths] if asset_paths else [],
+                "last_updated": campaign_data.get('last_updated', None)
+            }
+
+            return jsonify(response), 200
+
         except Exception as e:
-            logger.error(f"Failed to get campaign {campaign_id}: {e}")
-            return jsonify({'error': str(e)}), 500
+            logger.error(f"Error getting campaign status: {e}")
+            return jsonify({
+                "error": "Failed to get campaign status",
+                "details": str(e)
+            }), 500
 
     @app.route('/api/campaigns/<campaign_id>/generate', methods=['POST'])
     def regenerate_assets(campaign_id):
@@ -146,34 +165,87 @@ def create_app(config=None):
             logger.error(f"Asset regeneration failed: {e}")
             return jsonify({'error': str(e)}), 500
 
-    @app.route('/api/campaigns/<campaign_id>/assets')
-    def list_assets(campaign_id):
-        """List all generated assets for campaign"""
+    @app.route('/api/campaigns/<campaign_id>/assets', methods=['GET'])
+    def get_campaign_assets(campaign_id):
+        """Get all assets for a specific campaign"""
         try:
-            assets = pipeline.list_campaign_assets(campaign_id)
-            return jsonify({
-                'campaign_id': campaign_id,
-                'assets': assets,
-                'total_count': len(assets)
-            })
-            
-        except Exception as e:
-            logger.error(f"Failed to list assets for {campaign_id}: {e}")
-            return jsonify({'error': str(e)}), 500
+            # First check if campaign exists
+            campaign_data = storage_manager.get_campaign_brief(campaign_id)
+            if not campaign_data:
+                return jsonify({
+                    "error": "Campaign not found",
+                    "campaign_id": campaign_id
+                }), 404
 
-    @app.route('/api/campaigns/<campaign_id>/compliance')
-    def get_compliance_report(campaign_id):
-        """Get compliance report for campaign"""
-        try:
-            report = pipeline.get_compliance_report(campaign_id)
-            if not report:
-                return jsonify({'error': 'Compliance report not found'}), 404
-                
-            return jsonify(report)
+            # Get assets for the campaign
+            assets = storage_manager.list_campaign_assets(campaign_id)
             
+            response = {
+                "campaign_id": campaign_id,
+                "total_assets": len(assets),
+                "assets": assets,
+                "campaign_brief": campaign_data
+            }
+
+            # Add debug logging
+            logger.info(f"Retrieved {len(assets)} assets for campaign {campaign_id}")
+            logger.debug(f"Response data: {response}")
+
+            return jsonify(response), 200
+
         except Exception as e:
-            logger.error(f"Failed to get compliance report: {e}")
-            return jsonify({'error': str(e)}), 500
+            logger.error(f"Error getting campaign assets: {e}")
+            return jsonify({
+                "error": "Failed to get campaign assets",
+                "details": str(e)
+            }), 500
+
+    @app.route('/api/campaigns/<campaign_id>/compliance', methods=['GET'])
+    def get_campaign_compliance(campaign_id):
+        """Get compliance status for a campaign's assets"""
+        try:
+            # Check if campaign exists
+            campaign_data = storage_manager.get_campaign_brief(campaign_id)
+            if not campaign_data:
+                return jsonify({
+                    "error": "Campaign not found",
+                    "campaign_id": campaign_id
+                }), 404
+
+            # Get campaign assets
+            assets = storage_manager.list_campaign_assets(campaign_id)
+            if not assets:
+                return jsonify({
+                    "error": "No assets found for campaign",
+                    "campaign_id": campaign_id
+                }), 404
+
+            # Check compliance for each asset
+            compliance_results = []
+            for asset in assets:
+                asset_path = asset.get('path')
+                if asset_path:
+                    result = compliance_engine.check_brand_compliance(
+                        campaign_id=campaign_id,
+                        asset_path=asset_path
+                    )
+                    compliance_results.append(result)
+
+            response = {
+                "campaign_id": campaign_id,
+                "total_assets": len(assets),
+                "compliance_results": compliance_results,
+                "timestamp": datetime.now().isoformat()
+            }
+
+            return jsonify(response), 200
+
+        except Exception as e:
+            logger.error(f"Error checking compliance: {e}")
+            return jsonify({
+                "error": "Failed to check compliance",
+                "details": str(e)
+            }), 500
 
     @app.route('/api/metrics')
     def get_metrics():
